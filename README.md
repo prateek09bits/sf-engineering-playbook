@@ -16,7 +16,8 @@ sf project deploy start -o dev
 ```
 
 Open the repo in Claude Code. On first run it offers the `salesforce` plugin marketplace
-(`forcedotcom/sf-skills`) configured in `.claude/settings.json`. Accept it.
+(`forcedotcom/sf-skills`) configured in `.claude/settings.json`. Accept it. `sf-skills` is not stored in
+this repo; see [docs/SETUP.md](docs/SETUP.md) for the install steps and the manual clone option.
 
 ## Start a project from requirements
 

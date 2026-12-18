@@ -12,6 +12,14 @@ Convert approved scope into a design and a build plan that follow our standards.
 - `projects/<name>/_playbook/SCOPE.md`, `STANDARDS.md`, `GAPS.md` exist.
 - The user has answered blocking gaps. If blocking gaps remain open, stop and ask. Do not assume.
 
+## Preflight: Salesforce platform skills
+
+The build step depends on the standard `forcedotcom/sf-skills` library. Before designing, check that
+Salesforce platform skills are available in this session (for example `platform-apex-generate` or
+`platform-custom-object-generate` appear in the available skills list). If none are, stop and point
+the user to `docs/SETUP.md` (install the `salesforce` marketplace, or clone the repo). Do not design
+around skills that are not installed.
+
 ## Steps
 
 1. Re-read `SCOPE.md`, the answered `GAPS.md`, and every playbook file listed in `STANDARDS.md`.
@@ -28,8 +36,10 @@ Convert approved scope into a design and a build plan that follow our standards.
 4. Write `CHECKLIST.md`: one row per `REQ-` ID, with design element, test approach and the standards
    that apply. This is the traceability matrix used by `playbook-review`.
 5. Write `BUILD-PLAN.md`: ordered, small tasks. Each names the requirement IDs, the sf-skills skill to
-   use (for example `platform-custom-object-generate`, `platform-apex-generate`,
-   `automation-flow-generate`, `platform-permission-set-generate`) and the standards to follow.
+   use and the standards to follow. Choose the sf-skills skill by what it does, from the skills actually
+   installed in this session (names such as `platform-custom-object-generate`, `platform-apex-generate`,
+   `automation-flow-generate`, `platform-permission-set-generate` are examples and upstream may rename
+   them). If no installed skill fits a task, say so in the plan instead of inventing a name.
    Order: data model, security, backend logic, UI, integration, tests, deployment.
 
 ## Rules
