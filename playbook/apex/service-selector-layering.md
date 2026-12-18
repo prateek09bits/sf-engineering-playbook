@@ -1,0 +1,24 @@
+---
+title: Service and selector layering
+applies-to: [apex]
+triggers: [service, query, selector, business logic]
+---
+
+# Service and selector layering
+
+| Layer | Responsibility | Rules |
+|---|---|---|
+| Trigger / Controller / REST resource / Invocable | Entry point only | No business logic. Validates input shape, calls a service. |
+| Service (`XxxService`) | Business logic, orchestration, DML | Stateless, bulk-safe, static or injected. Public methods take and return collections or DTOs. |
+| Selector (`XxxSelector`) | All SOQL for an object | One place per object. Enforces `WITH USER_MODE` (or `WITH SECURITY_ENFORCED` in older code) and consistent field lists. |
+| Domain (optional) | Record-level rules for one object | Used when validation rules grow beyond a few methods. |
+| DTO / wrapper | Data crossing boundaries | Plain classes. Do not expose SObjects from `@AuraEnabled` where shape matters. |
+
+## Rules
+
+- Controllers (`@AuraEnabled`, `@RestResource`, invocable) call services. Services call selectors.
+- SOQL lives only in selectors. DML lives only in services (or domain/handlers).
+- Declare sharing explicitly on every class: `with sharing` by default. `without sharing` needs a code comment and reviewer sign-off.
+- Make dependencies replaceable in tests (interface, or virtual methods) when a class calls an external system.
+- Keep methods short and single-purpose. Avoid classes over roughly 500 lines.
+- Public Apex in a managed package: expose only what must be `global`. See `managed-package/upgrade-safe-changes.md`.

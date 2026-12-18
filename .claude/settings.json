@@ -1,0 +1,35 @@
+{
+  "extraKnownMarketplaces": {
+    "salesforce": {
+      "source": {
+        "source": "github",
+        "repo": "forcedotcom/sf-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "salesforce-development@salesforce": true,
+    "salesforce-code-quality@salesforce": true,
+    "dx-packaging@salesforce": true,
+    "dx-isv-partner@salesforce": true,
+    "platform-trust-security@salesforce": true,
+    "integration@salesforce": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(sf org list:*)",
+      "Bash(sf project deploy preview:*)",
+      "Bash(sf project deploy validate:*)",
+      "Bash(sf apex run test:*)",
+      "Bash(sf code-analyzer run:*)",
+      "Bash(npm run test:unit:*)",
+      "Bash(npm run lint:*)",
+      "Bash(npm run prettier:verify:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.sf/**)",
+      "Read(./.sfdx/**)"
+    ]
+  }
+}

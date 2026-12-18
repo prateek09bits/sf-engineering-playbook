@@ -1,0 +1,29 @@
+---
+title: Project type - integration
+applies-to: [integration]
+triggers: [integration, API, middleware, sync, external system]
+---
+
+# Integration project
+
+## Standards that always apply
+
+`principles/*`, `integration/*`, `security/*`, `apex/async-apex.md`, `apex/error-handling-logging.md`,
+`apex/bulkification-and-governor-limits.md`, `testing/apex-testing.md`, `devops/*`.
+
+## Questions to answer before design
+
+1. Systems involved, direction of data (in, out, both), system of record per entity?
+2. Pattern: real-time request and reply, event-driven, or batch replication?
+3. Expected volume and peak rate; external system rate limits and SLAs?
+4. Authentication supported by the other side (OAuth, JWT, mutual TLS, API key)?
+5. Idempotency keys and external Ids available?
+6. Failure handling: retry policy, dead-letter, alerting, who gets paged?
+7. Is middleware (MuleSoft or other) in the path?
+8. Data sensitivity and masking; what must not be logged?
+9. Sandbox or test endpoints and test data available for the external system?
+
+## Design must include
+
+Sequence diagrams per flow, payload contracts and versioning, error and retry design, monitoring and
+runbook, Named Credential and External Credential setup per environment.
