@@ -15,8 +15,8 @@ Convert approved scope into a design and a build plan that follow our standards.
 ## Preflight: Salesforce platform skills
 
 The build step depends on the standard `forcedotcom/sf-skills` library. Before designing, check that
-Salesforce platform skills are available in this session (for example `platform-apex-generate` or
-`platform-custom-object-generate` appear in the available skills list). If none are, stop and point
+Salesforce platform skills are available in this session (for example an Apex generation skill or a
+custom-object generation skill appears in the available skills list). If none are, stop and point
 the user to `docs/SETUP.md` (install the `salesforce` marketplace, or clone the repo). Do not design
 around skills that are not installed.
 
@@ -29,6 +29,9 @@ around skills that are not installed.
    - Data model: objects, fields, relationships, record types, sharing model.
    - Automation split per requirement: Flow vs Apex vs LWC, justified by
      `playbook/flows/flow-vs-apex.md`.
+   - UI (when there is any): per screen, the surface (App Builder, Flow, Experience Cloud, mobile), the
+     base components proposed, and the data access pattern. Look the components up with `playbook-lookup`
+     (do not choose from memory), and apply `playbook/lwc/*`.
    - Integrations: direction, pattern, auth, error and retry handling.
    - Security: permission sets, CRUD/FLS and sharing approach.
    - Packaging and versioning, when project type is managed-package.
@@ -37,9 +40,9 @@ around skills that are not installed.
    that apply. This is the traceability matrix used by `playbook-review`.
 5. Write `BUILD-PLAN.md`: ordered, small tasks. Each names the requirement IDs, the sf-skills skill to
    use and the standards to follow. Choose the sf-skills skill by what it does, from the skills actually
-   installed in this session (names such as `platform-custom-object-generate`, `platform-apex-generate`,
-   `automation-flow-generate`, `platform-permission-set-generate` are examples and upstream may rename
-   them). If no installed skill fits a task, say so in the plan instead of inventing a name.
+   installed in this session (for example one that generates Apex, one for custom objects, one for Flows,
+   one for permission sets). Upstream renames skills, so match by what a skill does, never by a remembered
+   name. If no installed skill fits a task, say so in the plan instead of inventing a name.
    Order: data model, security, backend logic, UI, integration, tests, deployment.
 
 ## Rules

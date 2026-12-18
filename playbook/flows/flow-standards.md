@@ -7,6 +7,8 @@ last-reviewed: 2026-12-18
 
 # Flow standards
 
+> **Rules, not facts.** Limits, API versions, component and command names, and CLI flags in this file reflect the review date. Look them up live with `playbook-lookup`. Our own targets are in `playbook/POLICY.md`.
+
 - Name per `principles/naming-conventions.md`. Always fill Description: what it does, trigger, owner.
 - **Fault paths** on every element that can fail (DML, Get Records where required, Apex actions, callouts). A fault path logs (per `apex/error-handling-logging.md`) and, for screens, shows a clear message.
 - **No DML or Get Records inside loops.** Build a collection, then do one operation after the loop.

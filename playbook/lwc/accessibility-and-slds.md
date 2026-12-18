@@ -7,6 +7,8 @@ last-reviewed: 2026-12-18
 
 # Accessibility and SLDS
 
+> **Rules, not facts.** Component names, attributes, hooks, limits and API versions mentioned here reflect the review date. Resolve current values with the `playbook-lookup` skill before relying on them.
+
 - Target WCAG 2.1 AA. Experience Cloud and customer-facing UI must meet it; internal UI should.
 - Use SLDS styling hooks and design tokens for colour, spacing and typography. Do not override SLDS classes or hardcode hex colours and pixel sizes.
 - Prefer base components; they carry accessibility built in.

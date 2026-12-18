@@ -7,6 +7,8 @@ last-reviewed: 2026-12-18
 
 # Release management
 
+> **Rules, not facts.** Limits, API versions, component and command names, and CLI flags in this file reflect the review date. Look them up live with `playbook-lookup`. Our own targets are in `playbook/POLICY.md`.
+
 ## Versioning and cadence
 
 - Use semantic versioning: `MAJOR.MINOR.PATCH`. Major for breaking or large changes, minor for features, patch for fixes. Tag every release (`v1.4.0`).

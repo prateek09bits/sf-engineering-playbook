@@ -7,6 +7,8 @@ last-reviewed: 2026-12-18
 
 # Documentation
 
+> **Rules, not facts.** Limits, API versions, component and command names, and CLI flags in this file reflect the review date. Look them up live with `playbook-lookup`. Our own targets are in `playbook/POLICY.md`.
+
 Write the least documentation that lets the next person work safely. Keep it next to the code and review it with the code.
 
 | Document | When | Where |

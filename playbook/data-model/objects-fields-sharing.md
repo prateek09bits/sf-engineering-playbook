@@ -7,6 +7,8 @@ last-reviewed: 2026-12-18
 
 # Objects, fields and sharing
 
+> **Rules, not facts.** Limits, API versions, component and command names, and CLI flags in this file reflect the review date. Look them up live with `playbook-lookup`. Our own targets are in `playbook/POLICY.md`.
+
 ## Objects and fields
 
 - Reuse standard objects before creating custom ones. Create a custom object only when the entity truly differs.
@@ -23,5 +25,5 @@ last-reviewed: 2026-12-18
 - Set OWD to the **most restrictive** level the business allows, then open up with roles, sharing rules, teams, or Apex managed sharing.
 - Prefer **permission sets** and permission set groups over profiles. Profiles stay minimal. Grant by capability.
 - Design the sharing model before building; changing OWD late forces recalculation and can break behaviour.
-- Consider data skew (more than about 10,000 children on one parent, or one owner) in the design for large volumes.
+- Consider data skew (a very large number of children on one parent, or many records owned by one user; look up the platform's current guidance and thresholds) in the design for large volumes.
 - Every new object, field, Apex class, page and tab must be granted through a permission set (see `security/crud-fls-sharing.md`).

@@ -7,11 +7,13 @@ last-reviewed: 2026-12-18
 
 # Definition of done
 
+> **Rules, not facts.** Limits, API versions, component and command names, and CLI flags in this file reflect the review date. Look them up live with `playbook-lookup`. Our own targets are in `playbook/POLICY.md`.
+
 A change is done only when all of these hold:
 
 1. Every linked requirement is covered and traceable (see the project `CHECKLIST.md`).
-2. Apex tests pass, assert behaviour, and cover bulk (200 records), positive, negative and
-   permission cases. Coverage is at least 85% per class (the platform minimum of 75% overall is a floor, not a target).
+2. Apex tests pass, assert behaviour, and cover bulk (`bulk-test-records` in `playbook/POLICY.md`), positive, negative and
+   permission cases. Coverage meets `apex-coverage-target` per class (the platform minimum is a floor, not a target; look up the current minimum).
 3. LWC Jest tests pass for every component with logic.
 4. `npm run lint` and `npm run prettier:verify` are clean. Code Analyzer reports no new high-severity violations.
 5. Security review items in `security/crud-fls-sharing.md` are satisfied.

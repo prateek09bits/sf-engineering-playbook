@@ -7,6 +7,8 @@ last-reviewed: 2026-12-18
 
 # LWC component standards
 
+> **Rules, not facts.** Component names, attributes, hooks, limits and API versions mentioned here reflect the review date. Resolve current values with the `playbook-lookup` skill before relying on them.
+
 - One component per folder. Keep components small; split into presentational (props in, events out) and container (data access) components.
 - Use base Lightning components and `lightning-record-*-form` or LDS wire adapters (`getRecord`, `getObjectInfo`, GraphQL wire) before writing custom Apex.
 - Apex is for what LDS cannot do. Mark read-only methods `@AuraEnabled(cacheable=true)`; imperative calls handle errors explicitly.

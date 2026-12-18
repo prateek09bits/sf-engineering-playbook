@@ -8,9 +8,22 @@
 4. If it changes a project-type preset, update `playbook/project-types/`.
 5. Open a PR. Lasting deviations from earlier standards need an ADR in `docs/adr/`.
 
+## Rules, not facts
+
+A standard records **our rules and decisions** ("use a base component before a custom one", "no hardcoded
+colours"). It does not copy **facts that change each release**: lists of components, their attributes and
+events, styling hook names, limits, API versions, release features. Link to where the fact lives and let
+the `playbook-lookup` skill fetch it. If you must name something as an example, the file's notice
+("Rules, not facts") already tells readers to verify it.
+
+Where a number is **our own choice** (a coverage target, a size ceiling), put it in `playbook/POLICY.md` and refer
+to it by key. Where a number is **Salesforce's** (a limit, a timeout, a minimum), do not write it down: say it is
+looked up live.
+
+
 ## Keeping standards current
 
-- Each standard has `last-reviewed` in its frontmatter. Review every standard **at least once a year**
+- Each standard has `last-reviewed` in its frontmatter. Review every standard within `standard-review-months` (`playbook/POLICY.md`)
   and after each Salesforce release that affects it (three releases a year). Update the date only after
   checking the content against current Salesforce documentation.
 - Version the playbook in `playbook/VERSION` and describe every change in `playbook/CHANGELOG.md`

@@ -7,6 +7,8 @@ last-reviewed: 2026-12-18
 
 # Field Service
 
+> **Rules, not facts.** Limits, API versions, component and command names, and CLI flags in this file reflect the review date. Look them up live with `playbook-lookup`. Our own targets are in `playbook/POLICY.md`.
+
 Check the `field-service-*` skills in `sf-skills` for configuration mechanics.
 
 ## Design

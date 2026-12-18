@@ -7,6 +7,8 @@ last-reviewed: 2026-12-18
 
 # Error handling and logging
 
+> **Rules, not facts.** Limits, API versions, component and command names, and CLI flags in this file reflect the review date. Look them up live with `playbook-lookup`. Our own targets are in `playbook/POLICY.md`.
+
 - Catch specific exceptions. Never swallow an exception silently; log it or rethrow it.
 - Define a small set of custom exceptions per domain (`InvoiceException extends Exception`), not one per error.
 - `@AuraEnabled` methods: catch, log, then throw `AuraHandledException` with a user-safe message. Never leak stack traces or record data to the UI.

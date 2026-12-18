@@ -7,7 +7,9 @@ last-reviewed: 2026-12-18
 
 # Code review
 
-- Pull requests stay small and focused (aim for under 400 changed lines of hand-written code).
+> **Rules, not facts.** Limits, API versions, component and command names, and CLI flags in this file reflect the review date. Look them up live with `playbook-lookup`. Our own targets are in `playbook/POLICY.md`.
+
+- Pull requests stay small and focused (under `pr-max-lines` in `playbook/POLICY.md` of hand-written code).
 - Author runs `playbook-review` and fixes blocking findings before requesting review.
 - Reviewer checks, in order: security, correctness and bulk safety, tests, design fit, naming and style.
 - One approval from someone other than the author is required. Security-sensitive changes

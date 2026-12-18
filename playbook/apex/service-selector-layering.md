@@ -7,6 +7,8 @@ last-reviewed: 2026-12-18
 
 # Service and selector layering
 
+> **Rules, not facts.** Limits, API versions, component and command names, and CLI flags in this file reflect the review date. Look them up live with `playbook-lookup`. Our own targets are in `playbook/POLICY.md`.
+
 | Layer | Responsibility | Rules |
 |---|---|---|
 | Trigger / Controller / REST resource / Invocable | Entry point only | No business logic. Validates input shape, calls a service. |
@@ -21,5 +23,5 @@ last-reviewed: 2026-12-18
 - SOQL lives only in selectors. DML lives only in services (or domain/handlers).
 - Declare sharing explicitly on every class: `with sharing` by default. `without sharing` needs a code comment and reviewer sign-off.
 - Make dependencies replaceable in tests (interface, or virtual methods) when a class calls an external system.
-- Keep methods short and single-purpose. Avoid classes over roughly 500 lines.
+- Keep methods short and single-purpose. Keep classes under `max-class-lines` in `playbook/POLICY.md`.
 - Public Apex in a managed package: expose only what must be `global`. See `managed-package/upgrade-safe-changes.md`.

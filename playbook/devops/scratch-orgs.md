@@ -7,6 +7,8 @@ last-reviewed: 2026-12-18
 
 # Scratch orgs and environments
 
+> **Rules, not facts.** Limits, API versions, component and command names, and CLI flags in this file reflect the review date. Look them up live with `playbook-lookup`. Our own targets are in `playbook/POLICY.md`.
+
 - Development happens in **scratch orgs** (or developer sandboxes where scratch orgs are not possible), never directly in production or shared sandboxes.
 - The definition file `config/project-scratch-def.json` is version-controlled and kept minimal: only features and settings the project needs.
 - Create: `sf org create scratch -f config/project-scratch-def.json -a dev -d -y 7`. Push: `sf project deploy start`. Pull changes made in the org: `sf project retrieve start`.

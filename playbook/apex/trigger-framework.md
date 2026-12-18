@@ -7,6 +7,8 @@ last-reviewed: 2026-12-18
 
 # Trigger framework
 
+> **Rules, not facts.** Limits, API versions, component and command names, and CLI flags in this file reflect the review date. Look them up live with `playbook-lookup`. Our own targets are in `playbook/POLICY.md`.
+
 ## Rules
 
 - **One trigger per object.** The trigger contains no logic; it delegates to a handler class.
@@ -33,7 +35,7 @@ and so on. Subclasses override only what they need. If the org already has a tri
 ## Checklist
 
 - [ ] One trigger for the object, no logic in the trigger file
-- [ ] Bulk tested with 200 records
+- [ ] Bulk tested at `bulk-test-records` in `playbook/POLICY.md`
 - [ ] Recursion guarded
 - [ ] Bypass mechanism exists
 - [ ] No SOQL/DML inside loops

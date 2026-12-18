@@ -12,7 +12,8 @@ This repo is both a root SFDX project and a reusable engineering playbook for Sa
 | `projects/<name>/` | User-supplied requirement docs (any format, any layout). Contents are gitignored. |
 | `projects/<name>/_playbook/` | Generated outputs: SCOPE, STANDARDS, GAPS, DESIGN, CHECKLIST, BUILD-PLAN. |
 | `templates/` | Starting points for generated documents and downstream `CLAUDE.md`. |
-| `.claude/skills/playbook-*` | Our skills (intake, design, review, scaffold). |
+| `.claude/skills/playbook-*` | Our skills (intake, design, review, scaffold, lookup). |
+| `.claude/skills/vf-to-lwc-migration/` | Project-specific, single skill: VF dynamic page to LWR + LWC/Apex migration, plus CMS content creation. Bundles its references; needs the migration project repo's `docs/` and source to run. Not part of the generic playbook and not copied by `install-into-project.sh`. |
 | `docs/` | ADRs, contributor guide. |
 
 Salesforce platform skills come from the `salesforce` plugin marketplace (`forcedotcom/sf-skills`),
@@ -22,10 +23,12 @@ configured in `.claude/settings.json`. Do not copy those skills into this repo.
 
 1. **Requirements given** (a folder under `projects/`, or any path): use `playbook-intake`.
 2. **Intake approved, gaps answered**: use `playbook-design`.
-3. **Design approved, building**: use the sf-skills platform skills (`platform-apex-generate`,
-   `automation-flow-generate`, `experience-lwc-generate`, ...), following the standards listed in
-   the project's `STANDARDS.md`.
+3. **Design approved, building**: use the installed sf-skills platform skills (Apex, Flow, LWC, metadata, deploy; pick by what
+   each does), following the standards listed in the project's `STANDARDS.md`.
 4. **Before calling work done**: use `playbook-review`.
+5. **Any time you need a Salesforce fact** (a base component's attributes or events, a styling hook, a
+   platform module, a limit): use `playbook-lookup`. The playbook holds rules, not facts; do not answer
+   from memory.
 
 Never skip the approval pause after intake and after design. Wrong assumptions are cheapest to fix there.
 

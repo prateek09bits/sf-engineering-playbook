@@ -7,6 +7,8 @@ last-reviewed: 2026-12-18
 
 # Managed package project
 
+> **Rules, not facts.** Limits, API versions, component and command names, and CLI flags in this file reflect the review date. Look them up live with `playbook-lookup`. Our own targets are in `playbook/POLICY.md`.
+
 ## Standards that always apply
 
 `principles/*`, `managed-package/packaging-2gp.md`, `managed-package/upgrade-safe-changes.md`,

@@ -7,6 +7,8 @@ last-reviewed: 2026-12-18
 
 # Agentforce and AI features
 
+> **Rules, not facts.** Limits, API versions, component and command names, and CLI flags in this file reflect the review date. Look them up live with `playbook-lookup`. Our own targets are in `playbook/POLICY.md`.
+
 This area changes quickly. Check the current Salesforce documentation and the `agentforce-*` skills in `sf-skills` before design, and record the platform versions assumed in `DESIGN.md`.
 
 ## Design

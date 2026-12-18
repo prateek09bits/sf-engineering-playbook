@@ -7,6 +7,8 @@ last-reviewed: 2026-12-18
 
 # Upgrade-safe changes
 
+> **Rules, not facts.** Limits, API versions, component and command names, and CLI flags in this file reflect the review date. Look them up live with `playbook-lookup`. Our own targets are in `playbook/POLICY.md`.
+
 Once a package version is **promoted and released**, some things can never change. Design for this before the first release.
 
 ## Cannot be changed or removed after release

@@ -16,7 +16,7 @@ skills (Apex, Flow, LWC, metadata, deploy, packaging, and more).
    ```
    Repeat the install line for each plugin listed under `enabledPlugins` in `.claude/settings.json`.
 3. Check it worked: `/plugin` should list them, and asking for "generate an Apex service class"
-   should use `platform-apex-generate`.
+   should use an installed Apex generation skill.
 
 Update later with `/plugin marketplace update salesforce`.
 

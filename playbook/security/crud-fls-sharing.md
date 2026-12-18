@@ -7,6 +7,8 @@ last-reviewed: 2026-12-18
 
 # CRUD, FLS and sharing in code
 
+> **Rules, not facts.** Limits, API versions, component and command names, and CLI flags in this file reflect the review date. Look them up live with `playbook-lookup`. Our own targets are in `playbook/POLICY.md`.
+
 - **Enforce object and field access** in all code that runs for users:
   - SOQL: `WITH USER_MODE` (preferred) or `WITH SECURITY_ENFORCED`.
   - DML: `Database.insert(records, AccessLevel.USER_MODE)` or equivalent; or `Security.stripInaccessible()` when you need to filter fields instead of failing.

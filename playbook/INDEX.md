@@ -7,7 +7,7 @@ repeats these tags in its frontmatter. When you add a standard, add a row here.
 by metadata type `apex`, `lwc`, `flow`, `data-model`, and by product area `agentforce`, `omnistudio`,
 `field-service`.
 
-Every standard carries `last-reviewed` in its frontmatter. A standard not reviewed in 12 months is
+Every standard carries `last-reviewed` in its frontmatter. A standard not reviewed within `standard-review-months` (`playbook/POLICY.md`) is
 stale: confirm it against current Salesforce documentation before relying on it. See
 `docs/CONTRIBUTING.md` and `playbook/CHANGELOG.md`.
 
@@ -44,6 +44,27 @@ stale: confirm it against current Salesforce documentation before relying on it.
 | agentforce/agentforce-and-ai.md | agentforce, internal-org, managed-package, experience-cloud | agentforce, agent, AI, prompt, Einstein, topic, action, LLM |
 | omnistudio/omnistudio.md | omnistudio, internal-org, experience-cloud | omnistudio, omniscript, flexcard, integration procedure, datamapper, Vlocity, industries |
 | field-service/field-service.md | field-service, internal-org | field service, work order, service appointment, scheduling, technician, territory, offline |
+| lwc/lifecycle-and-rendering.md | lwc, experience-cloud | lifecycle, connectedCallback, renderedCallback, rerender, reactivity |
+| lwc/shadow-dom-and-styling.md | lwc, experience-cloud | shadow dom, light dom, slot, css scope, host, render-mode |
+| lwc/slds2-and-theming.md | lwc, experience-cloud | slds 2, styling hook, dark mode, theme, branding, design token |
+| lwc/events-and-communication.md | lwc, experience-cloud | event, customevent, bubbles, composed, lightning message service |
+| lwc/data-access.md | lwc, experience-cloud | wire, lds, getRecord, graphql, apex, refreshApex, cacheable |
+| lwc/template-and-directives.md | lwc, experience-cloud | template, directive, lwc:if, for:each, key, slot, expression |
+| lwc/navigation-and-platform-apis.md | lwc, experience-cloud | navigation, toast, modal, page reference, js-meta, target, flow screen, quick action, mobile |
+| lwc/performance.md | lwc, experience-cloud | performance, slow, lazy load, large data, debounce, memory |
+| lwc/ui-error-handling.md | lwc, experience-cloud | error, errorCallback, validation, loading, empty state |
+| lwc/lwc-security.md | lwc, experience-cloud, managed-package | lws, locker, xss, innerHTML, static resource, guest user |
+| lwc/i18n-and-rtl.md | lwc, experience-cloud | i18n, translation, locale, rtl, currency, custom label |
+| lwc/aura-migration-and-typescript.md | lwc, experience-cloud, internal-org | aura, migration, visualforce, typescript, modernise |
+| POLICY.md | all | policy, target, threshold, coverage, pull request size, debounce, review period |
+
+## Facts are looked up, not stored
+
+The playbook records **our rules**. Component lists, attributes, events, styling hooks, module names, limits
+and API versions change each release, so they are **not** kept here. The `playbook-lookup` skill fetches
+them on demand from the Salesforce `sf-skills` library (installed copy first, latest on GitHub second),
+and from the org with the `sf` CLI for org-specific facts. Use it whenever a standard mentions a name or
+number you need to confirm.
 
 Project type presets: `project-types/managed-package.md`, `internal-org.md`, `integration.md`,
 `experience-cloud.md`. Each lists which standards always apply and the questions to answer before design.

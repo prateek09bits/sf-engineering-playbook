@@ -7,6 +7,8 @@ last-reviewed: 2026-12-18
 
 # Flow vs Apex
 
+> **Rules, not facts.** Limits, API versions, component and command names, and CLI flags in this file reflect the review date. Look them up live with `playbook-lookup`. Our own targets are in `playbook/POLICY.md`.
+
 Default to declarative, move to code when a trigger below applies.
 
 | Use Flow when | Use Apex when |

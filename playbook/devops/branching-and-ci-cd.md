@@ -7,6 +7,8 @@ last-reviewed: 2026-12-18
 
 # Branching and CI/CD
 
+> **Rules, not facts.** Limits, API versions, component and command names, and CLI flags in this file reflect the review date. Look them up live with `playbook-lookup`. Our own targets are in `playbook/POLICY.md`.
+
 - **Trunk-based with short-lived branches.** `main` is always releasable. Branch from `main` (`feature/`, `fix/`, `chore/`), merge by pull request, squash.
 - Every PR runs: Prettier check, ESLint, LWC Jest, and (when a Dev Hub or CI org is configured) a **validate-only deploy** with `RunLocalTests` or `RunRelevantTests` where supported. See `.github/workflows/validate.yml`.
 - Merging to `main` deploys to the integration sandbox (or creates a beta package version for managed packages).
