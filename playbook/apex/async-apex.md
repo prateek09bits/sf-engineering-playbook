@@ -2,6 +2,7 @@
 title: Asynchronous Apex
 applies-to: [apex]
 triggers: [batch, queueable, scheduled, async, callout from trigger]
+last-reviewed: 2026-12-18
 ---
 
 # Asynchronous Apex

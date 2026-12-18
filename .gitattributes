@@ -1,0 +1,12 @@
+# Normalise line endings so Windows and macOS/Linux contributors see no noise diffs.
+* text=auto eol=lf
+
+# Shell scripts must stay LF or they fail on macOS/Linux.
+*.sh text eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.gif binary
+*.zip binary
+*.pdf binary

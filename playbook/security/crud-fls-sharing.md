@@ -2,6 +2,7 @@
 title: CRUD, FLS and sharing in code
 applies-to: [all]
 triggers: [security, permission, profile, FLS, sharing, with sharing]
+last-reviewed: 2026-12-18
 ---
 
 # CRUD, FLS and sharing in code

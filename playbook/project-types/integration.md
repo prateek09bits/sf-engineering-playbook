@@ -2,6 +2,7 @@
 title: Project type - integration
 applies-to: [integration]
 triggers: [integration, API, middleware, sync, external system]
+last-reviewed: 2026-12-18
 ---
 
 # Integration project

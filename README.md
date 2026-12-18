@@ -52,6 +52,15 @@ scripts/repo/install-into-project.sh /path/to/other-sfdx-repo
 
 Copies `playbook/`, `templates/` and the `playbook-*` skills. It skips existing files unless `--force`.
 
+Later, pull in newer standards with a dry run first:
+
+```
+scripts/repo/update-in-project.sh /path/to/other-sfdx-repo           # shows what would change
+scripts/repo/update-in-project.sh /path/to/other-sfdx-repo --apply   # applies it
+```
+
+The playbook version is in `playbook/VERSION`; changes are listed in `playbook/CHANGELOG.md`.
+
 ## Contributing
 
 See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).

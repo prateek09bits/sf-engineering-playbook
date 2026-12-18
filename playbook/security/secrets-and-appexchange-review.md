@@ -2,6 +2,7 @@
 title: Secrets and AppExchange security review
 applies-to: [managed-package, integration]
 triggers: [secret, credential, AppExchange, security review]
+last-reviewed: 2026-12-18
 ---
 
 # Secrets and AppExchange security review

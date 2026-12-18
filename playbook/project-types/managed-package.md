@@ -2,6 +2,7 @@
 title: Project type - managed package (ISV / AppExchange)
 applies-to: [managed-package]
 triggers: [managed package, ISV, AppExchange, namespace, 2GP]
+last-reviewed: 2026-12-18
 ---
 
 # Managed package project
@@ -10,7 +11,9 @@ triggers: [managed package, ISV, AppExchange, namespace, 2GP]
 
 `principles/*`, `managed-package/packaging-2gp.md`, `managed-package/upgrade-safe-changes.md`,
 `security/crud-fls-sharing.md`, `security/secrets-and-appexchange-review.md`, `apex/*`, `testing/*`,
-`devops/*`, `data-model/objects-fields-sharing.md`. Add `lwc/*` and `flows/*` when used.
+`devops/*`, `data-model/objects-fields-sharing.md`. Add `lwc/*` and `flows/*` when used, and
+`data-model/reporting-and-analytics.md` (packaged reports behave differently on upgrade) and
+`data-model/data-migration.md` when subscribers import data.
 
 ## Questions to answer before design
 

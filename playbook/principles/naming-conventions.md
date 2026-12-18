@@ -2,6 +2,7 @@
 title: Naming conventions
 applies-to: [all]
 triggers: [naming, new component, new object]
+last-reviewed: 2026-12-18
 ---
 
 # Naming conventions

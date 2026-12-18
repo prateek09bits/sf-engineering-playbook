@@ -2,6 +2,7 @@
 title: Apex testing
 applies-to: [apex]
 triggers: [test, coverage, test data]
+last-reviewed: 2026-12-18
 ---
 
 # Apex testing

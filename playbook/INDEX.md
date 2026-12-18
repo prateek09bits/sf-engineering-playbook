@@ -4,7 +4,12 @@ Skills select standards from this table by matching `applies-to` and `triggers`.
 repeats these tags in its frontmatter. When you add a standard, add a row here.
 
 `applies-to` values: `all`, `managed-package`, `internal-org`, `integration`, `experience-cloud`,
-and by metadata type `apex`, `lwc`, `flow`, `data-model`.
+by metadata type `apex`, `lwc`, `flow`, `data-model`, and by product area `agentforce`, `omnistudio`,
+`field-service`.
+
+Every standard carries `last-reviewed` in its frontmatter. A standard not reviewed in 12 months is
+stale: confirm it against current Salesforce documentation before relying on it. See
+`docs/CONTRIBUTING.md` and `playbook/CHANGELOG.md`.
 
 | File | Applies to | Triggers (keywords in requirements) |
 |---|---|---|
@@ -31,6 +36,14 @@ and by metadata type `apex`, `lwc`, `flow`, `data-model`.
 | devops/scratch-orgs.md | all | scratch org, sandbox, environment, dev hub |
 | testing/apex-testing.md | apex | test, coverage, test data |
 | testing/lwc-jest.md | lwc | jest, unit test, component test |
+| principles/documentation.md | all | documentation, readme, runbook, ADR, handover |
+| apex/logging-framework.md | apex | logging, log, debug, monitoring, audit |
+| data-model/data-migration.md | data-model, internal-org, managed-package | migration, data load, import, historical data, cutover, bulk api |
+| data-model/reporting-and-analytics.md | data-model, internal-org, managed-package | report, dashboard, analytics, KPI, CRM Analytics, Tableau |
+| devops/release-management.md | all | release, hotfix, rollback, versioning, change management |
+| agentforce/agentforce-and-ai.md | agentforce, internal-org, managed-package, experience-cloud | agentforce, agent, AI, prompt, Einstein, topic, action, LLM |
+| omnistudio/omnistudio.md | omnistudio, internal-org, experience-cloud | omnistudio, omniscript, flexcard, integration procedure, datamapper, Vlocity, industries |
+| field-service/field-service.md | field-service, internal-org | field service, work order, service appointment, scheduling, technician, territory, offline |
 
 Project type presets: `project-types/managed-package.md`, `internal-org.md`, `integration.md`,
 `experience-cloud.md`. Each lists which standards always apply and the questions to answer before design.

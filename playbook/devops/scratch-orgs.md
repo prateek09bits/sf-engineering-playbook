@@ -2,6 +2,7 @@
 title: Scratch orgs and environments
 applies-to: [all]
 triggers: [scratch org, sandbox, environment, dev hub]
+last-reviewed: 2026-12-18
 ---
 
 # Scratch orgs and environments

@@ -2,6 +2,7 @@
 title: Bulkification and governor limits
 applies-to: [apex]
 triggers: [bulk, data load, volume, batch, limits]
+last-reviewed: 2026-12-18
 ---
 
 # Bulkification and governor limits

@@ -2,6 +2,7 @@
 title: Accessibility and SLDS
 applies-to: [lwc, experience-cloud]
 triggers: [accessibility, WCAG, SLDS, styling, portal]
+last-reviewed: 2026-12-18
 ---
 
 # Accessibility and SLDS

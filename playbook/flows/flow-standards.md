@@ -2,6 +2,7 @@
 title: Flow standards
 applies-to: [flow]
 triggers: [flow, screen flow, fault path]
+last-reviewed: 2026-12-18
 ---
 
 # Flow standards

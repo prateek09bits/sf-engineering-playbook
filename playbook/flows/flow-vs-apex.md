@@ -2,6 +2,7 @@
 title: Flow vs Apex decision
 applies-to: [flow, apex]
 triggers: [automation, process, approval, record-triggered flow]
+last-reviewed: 2026-12-18
 ---
 
 # Flow vs Apex

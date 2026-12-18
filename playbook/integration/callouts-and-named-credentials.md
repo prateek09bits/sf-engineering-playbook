@@ -2,6 +2,7 @@
 title: Callouts and Named Credentials
 applies-to: [integration]
 triggers: [REST, SOAP, callout, external system, API, OAuth]
+last-reviewed: 2026-12-18
 ---
 
 # Callouts and Named Credentials

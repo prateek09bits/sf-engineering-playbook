@@ -2,6 +2,7 @@
 title: Definition of done
 applies-to: [all]
 triggers: [release, done, acceptance]
+last-reviewed: 2026-12-18
 ---
 
 # Definition of done

@@ -2,6 +2,7 @@
 title: Platform Events and Change Data Capture
 applies-to: [integration]
 triggers: [platform event, change data capture, streaming, event-driven]
+last-reviewed: 2026-12-18
 ---
 
 # Platform Events and Change Data Capture

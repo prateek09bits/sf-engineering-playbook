@@ -2,6 +2,7 @@
 title: Trigger framework
 applies-to: [apex]
 triggers: [trigger, before insert, after update, record-triggered]
+last-reviewed: 2026-12-18
 ---
 
 # Trigger framework

@@ -2,6 +2,7 @@
 title: Project type - Experience Cloud
 applies-to: [experience-cloud]
 triggers: [experience cloud, portal, community, site, external users]
+last-reviewed: 2026-12-18
 ---
 
 # Experience Cloud project

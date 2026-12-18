@@ -2,6 +2,7 @@
 title: Error handling and logging
 applies-to: [apex]
 triggers: [error, exception, logging, retry]
+last-reviewed: 2026-12-18
 ---
 
 # Error handling and logging

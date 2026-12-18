@@ -2,6 +2,7 @@
 title: Second-generation managed packaging
 applies-to: [managed-package]
 triggers: [package, namespace, 2GP, ISV, AppExchange, version]
+last-reviewed: 2026-12-18
 ---
 
 # Second-generation managed packaging (2GP)

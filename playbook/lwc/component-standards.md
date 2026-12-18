@@ -2,6 +2,7 @@
 title: LWC component standards
 applies-to: [lwc, experience-cloud]
 triggers: [component, screen, UI, lightning web component]
+last-reviewed: 2026-12-18
 ---
 
 # LWC component standards

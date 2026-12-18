@@ -2,6 +2,7 @@
 title: Code review
 applies-to: [all]
 triggers: [pull request, review]
+last-reviewed: 2026-12-18
 ---
 
 # Code review

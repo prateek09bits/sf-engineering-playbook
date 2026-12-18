@@ -2,6 +2,7 @@
 title: Service and selector layering
 applies-to: [apex]
 triggers: [service, query, selector, business logic]
+last-reviewed: 2026-12-18
 ---
 
 # Service and selector layering

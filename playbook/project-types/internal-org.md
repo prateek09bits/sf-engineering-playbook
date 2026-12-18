@@ -2,6 +2,7 @@
 title: Project type - internal org implementation
 applies-to: [internal-org]
 triggers: [internal, org implementation, sales cloud, service cloud, customisation]
+last-reviewed: 2026-12-18
 ---
 
 # Internal org project
@@ -9,7 +10,9 @@ triggers: [internal, org implementation, sales cloud, service cloud, customisati
 ## Standards that always apply
 
 `principles/*`, `data-model/objects-fields-sharing.md`, `flows/*`, `apex/*`, `lwc/*` (if UI),
-`security/crud-fls-sharing.md`, `testing/*`, `devops/*`.
+`security/crud-fls-sharing.md`, `testing/*`, `devops/*`, `data-model/reporting-and-analytics.md`.
+Add `data-model/data-migration.md` when data is loaded, and the product-area standards
+(`agentforce/`, `omnistudio/`, `field-service/`) when those products are in scope.
 
 ## Questions to answer before design
 

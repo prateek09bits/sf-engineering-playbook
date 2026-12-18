@@ -2,6 +2,7 @@
 title: Upgrade-safe changes
 applies-to: [managed-package]
 triggers: [upgrade, subscriber, global, backward compatible]
+last-reviewed: 2026-12-18
 ---
 
 # Upgrade-safe changes

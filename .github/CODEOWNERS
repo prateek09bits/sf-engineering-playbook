@@ -1,0 +1,9 @@
+# Code owners are requested for review automatically. Replace with your team handle
+# (for example @your-org/salesforce-leads) when the repo moves to an organisation.
+# The last matching pattern wins.
+
+*                      @prateek09bits
+/playbook/             @prateek09bits
+/.claude/              @prateek09bits
+/.github/              @prateek09bits
+/sfdx-project.json     @prateek09bits

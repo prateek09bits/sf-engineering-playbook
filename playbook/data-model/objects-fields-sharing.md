@@ -2,6 +2,7 @@
 title: Objects, fields and sharing
 applies-to: [data-model, all]
 triggers: [object, field, relationship, record type, sharing, OWD]
+last-reviewed: 2026-12-18
 ---
 
 # Objects, fields and sharing

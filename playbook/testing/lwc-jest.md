@@ -2,6 +2,7 @@
 title: LWC Jest testing
 applies-to: [lwc]
 triggers: [jest, unit test, component test]
+last-reviewed: 2026-12-18
 ---
 
 # LWC Jest testing

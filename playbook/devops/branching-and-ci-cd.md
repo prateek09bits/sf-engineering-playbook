@@ -2,6 +2,7 @@
 title: Branching and CI/CD
 applies-to: [all]
 triggers: [CI, CD, pipeline, branch, release, deploy]
+last-reviewed: 2026-12-18
 ---
 
 # Branching and CI/CD
