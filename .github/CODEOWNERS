@@ -3,7 +3,8 @@
 # The last matching pattern wins.
 
 *                      @prateek09bits
-/playbook/             @prateek09bits
+/knowledge/             @prateek09bits
+/tools/                 @prateek09bits
 /.claude/              @prateek09bits
 /.github/              @prateek09bits
 /sfdx-project.json     @prateek09bits

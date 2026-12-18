@@ -7,7 +7,7 @@
 - [ ] SFDX source (`force-app/`)
 - [ ] Tooling, CI or docs
 
-## Checklist (see `playbook/principles/definition-of-done.md`)
+## Checklist (see `knowledge/standards/principles/definition-of-done.md`)
 - [ ] `playbook-review` run and blocking findings fixed
 - [ ] Tests added or updated, and passing locally
 - [ ] `npm run lint` and `npm run prettier:verify` clean
@@ -16,9 +16,9 @@
 - [ ] Managed package: change confirmed upgrade-safe
 
 ### If you changed a playbook standard
-- [ ] Row added or updated in `playbook/INDEX.md`
+- [ ] Row added or updated in `knowledge/standards/INDEX.md`
 - [ ] `last-reviewed` updated in the file's frontmatter
-- [ ] Entry added to `playbook/CHANGELOG.md` and `playbook/VERSION` bumped
+- [ ] Entry added to `knowledge/standards/CHANGELOG.md` and `knowledge/standards/VERSION` bumped
 - [ ] Deviation from an earlier standard has an ADR in `docs/adr/`
 
 ## How it was tested

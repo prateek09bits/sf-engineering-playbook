@@ -1,37 +1,54 @@
-# Setup: getting the Salesforce standard skills (sf-skills)
+# Setup: the Salesforce standard skills (sf-skills)
 
-This repo does **not** contain `forcedotcom/sf-skills`. Each developer gets it on their own machine.
-Our `playbook-*` skills provide the process and standards; `sf-skills` provides the Salesforce platform
-skills (Apex, Flow, LWC, metadata, deploy, packaging, and more).
+Our `playbook-*` skills provide the process and the standards. The Salesforce platform skills (Apex, Flow, LWC,
+metadata, deploy, packaging and more) come from the library `forcedotcom/sf-skills`, which is **not stored in this
+repo**. Each project gets its own clone.
 
-## Option A: plugin marketplace (recommended)
+## How it works
 
-`.claude/settings.json` already points Claude Code at `forcedotcom/sf-skills` and lists the plugins to enable.
+1. The library is **cloned into the project** at `./sf-skills` and listed in `.gitignore`, so it is never committed.
+2. `playbook-lookup` **searches that clone first** for any Salesforce fact (component attributes, hooks, how a platform
+   skill works), by function, not by remembered names.
+3. If the library has nothing on the topic, it **searches the web**. For facts about one org it asks the org.
 
-1. Open this repo in Claude Code and accept the marketplace and plugin prompt.
-2. If you were not prompted, run inside Claude Code:
-   ```
-   /plugin marketplace add forcedotcom/sf-skills
-   /plugin install salesforce-development@salesforce
-   ```
-   Repeat the install line for each plugin listed under `enabledPlugins` in `.claude/settings.json`.
-3. Check it worked: `/plugin` should list them, and asking for "generate an Apex service class"
-   should use an installed Apex generation skill.
+## Get the clone
 
-Update later with `/plugin marketplace update salesforce`.
+You usually do nothing. Two ways it happens:
 
-## Option B: clone the repo yourself (offline, locked-down machines, other AI tools)
+- **The installer does it.** `tools/install-into-project.sh <project>` clones the library into `<project>/sf-skills`
+  (shallow) and adds `/sf-skills/` to the project's `.gitignore`. Use `--no-clone` to skip, or
+  `SF_SKILLS_REPO=<url or path>` to clone from somewhere else.
+- **`playbook-lookup` does it** the first time it needs the library and cannot find one.
+
+Or do it yourself from the project root:
 
 ```
-git clone https://github.com/forcedotcom/sf-skills ~/sf-skills
+git clone --depth 1 https://github.com/forcedotcom/sf-skills sf-skills
+echo "/sf-skills/" >> .gitignore
 ```
 
-Then either:
-- point your tool at `~/sf-skills/skills/` (Claude Code can load it as a local marketplace:
-  `/plugin marketplace add ~/sf-skills`), or
-- for other AI tools that support the open skills format: `npx skills add forcedotcom/sf-skills`.
+Keep it current with `git -C sf-skills pull --ff-only` (the lookup does this on its own when the clone is behind and
+has no local changes).
 
-Keep it current with `git -C ~/sf-skills pull`. Do not copy it into this repo.
+## Where the lookup looks for the clone
+
+In this order, stopping at the first valid one: `./sf-skills`, the path in `SF_SKILLS_DIR` if you set it,
+`../sf-skills`, `~/sf-skills`, then a shallow search nearby. A valid clone has `skills/` and
+`.claude-plugin/marketplace.json`. One clone in a shared place (for example `~/sf-skills`) also works for every project.
+
+## Using a platform skill from the clone
+
+Skills inside the clone are not loaded automatically; Claude reads the skill's `SKILL.md` and follows it, which the
+playbook skills do for you. If you would rather have them load and trigger by themselves, also install the same
+library as plugins (optional; the marketplace is already configured in `.claude/settings.json`):
+
+```
+/plugin marketplace add forcedotcom/sf-skills
+/plugin install salesforce-development@salesforce
+```
+
+Repeat the install line for each plugin listed under `enabledPlugins` in `.claude/settings.json`. Update later with
+`/plugin marketplace update salesforce`.
 
 ## Salesforce CLI
 

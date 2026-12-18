@@ -11,8 +11,8 @@ package.xml
 **/__tests__/**
 
 # Repo content that is never deployed
-playbook/
-templates/
+knowledge/
+tools/
 projects/
 docs/
 .claude/

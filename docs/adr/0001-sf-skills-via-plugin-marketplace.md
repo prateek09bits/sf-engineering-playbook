@@ -1,6 +1,6 @@
 # ADR 0001: Consume sf-skills through the plugin marketplace
 
-Status: accepted
+Status: superseded by [ADR 0002](0002-clone-sf-skills-into-each-project.md)
 
 ## Context
 `forcedotcom/sf-skills` is a plugin marketplace with about 275 skills, updated frequently, and

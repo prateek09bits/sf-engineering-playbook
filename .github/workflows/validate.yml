@@ -13,9 +13,11 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - run: npm run clouds:check
+      - run: npm run skills:check
       - run: npm run prettier:verify
       - run: npm run lint
-      - run: npm run test:unit -- --passWithNoTests
+      - run: npm run test:unit
 
   # Enable once a Dev Hub auth URL is stored as the SFDX_AUTH_URL secret.
   # validate-deploy:

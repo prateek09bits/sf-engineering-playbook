@@ -5,15 +5,18 @@
   "description": "Salesforce engineering playbook: standards, AI skills and a reference SFDX project",
   "scripts": {
     "test": "npm run test:unit",
-    "test:unit": "sfdx-lwc-jest",
+    "test:unit": "sfdx-lwc-jest -- --passWithNoTests",
     "test:unit:watch": "sfdx-lwc-jest --watch",
-    "test:unit:coverage": "sfdx-lwc-jest --coverage",
+    "test:unit:coverage": "sfdx-lwc-jest --coverage -- --passWithNoTests",
     "prettier": "prettier --write \"force-app/**/*.{cls,trigger,js,json,html,css}\" --no-error-on-unmatched-pattern",
     "prettier:verify": "prettier --check \"force-app/**/*.{cls,trigger,js,json,html,css}\" --no-error-on-unmatched-pattern",
+    "skills:check": "node tools/skills-check.js",
+    "clouds:index": "node tools/sf-clouds-index.js --write",
+    "clouds:check": "node tools/sf-clouds-index.js --check",
     "lint": "eslint \"force-app/**/{aura,lwc}/**/*.js\" --no-error-on-unmatched-pattern"
   },
   "devDependencies": {
-    "@lwc/eslint-plugin-lwc": "^1.8.0",
+    "@lwc/eslint-plugin-lwc": "^2.0.0",
     "@prettier/plugin-xml": "^3.4.0",
     "@salesforce/eslint-config-lwc": "^3.6.0",
     "@salesforce/sfdx-lwc-jest": "^5.1.0",

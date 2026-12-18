@@ -22,3 +22,6 @@ Thumbs.db
 # Keep the folder, ignore its contents. Remove these two lines to commit them.
 projects/*
 !projects/.gitkeep
+
+# A local clone of forcedotcom/sf-skills (see docs/SETUP.md) is never committed here.
+/sf-skills/

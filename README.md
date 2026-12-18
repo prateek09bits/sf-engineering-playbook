@@ -15,19 +15,27 @@ sf org create scratch -f config/project-scratch-def.json -a dev -d
 sf project deploy start -o dev
 ```
 
-Open the repo in Claude Code. On first run it offers the `salesforce` plugin marketplace
-(`forcedotcom/sf-skills`) configured in `.claude/settings.json`. Accept it. `sf-skills` is not stored in
-this repo; see [docs/SETUP.md](docs/SETUP.md) for the install steps and the manual clone option.
+Open the repo in Claude Code. The Salesforce platform skills come from `forcedotcom/sf-skills`, cloned into
+`./sf-skills` (gitignored). The installer clones it, and `playbook-lookup` clones it the first time it needs it. It
+searches that library first and goes to the web only when the library has nothing. See [docs/SETUP.md](docs/SETUP.md).
 
 ## Start a project from requirements
 
-1. Create `projects/<name>/` (or ask Claude to run `playbook-scaffold`).
-2. Drop any requirement documents in it: BRD, stories, specs, notes, spreadsheets, PDFs, any layout.
-3. Tell Claude: "Run playbook-intake for `<name>`." It writes `_playbook/SCOPE.md`, `STANDARDS.md`
-   and `GAPS.md`, then stops. Answer the gaps.
-4. "Run playbook-design." It writes `DESIGN.md`, `CHECKLIST.md`, `BUILD-PLAN.md`, then stops. Approve.
-5. Build with the sf-skills platform skills, following the listed standards.
-6. "Run playbook-review" before each PR.
+1. Drop any requirement documents into `projects/<name>/`. Any file names, any format, any layout. The folder
+   starts empty and is yours to fill.
+2. Tell Claude: "Run playbook-intake for `<name>`." It reads everything, matches the requirements to clouds (building a
+   `knowledge/clouds/` folder if one is missing), closes what it can itself, and continues into design and the build.
+   It stops only for a blocking business decision, an exception to a standard, or an irreversible action.
+3. "Run playbook-review" before each PR.
+
+Need a current Salesforce fact (component attributes, a limit, an API version, a CLI flag)? Skills run
+`playbook-lookup` on their own: it finds the live source each time. The playbook stores rules, and our own targets
+are in `knowledge/standards/POLICY.md`.
+
+Skills come in two kinds, kept apart: **system** skills (`playbook-*`, owned and updated by the playbook) and **user**
+skills (any other name, made with `playbook-skill-create`, never overwritten). See [docs/SKILLS.md](docs/SKILLS.md).
+Skills specific to one client or project are not kept in this repo; they live in that project's repo or in
+`~/.claude/skills/`.
 
 `projects/` contents are gitignored because client requirements are often confidential.
 
@@ -35,32 +43,40 @@ this repo; see [docs/SETUP.md](docs/SETUP.md) for the install steps and the manu
 
 | Path | Purpose |
 |---|---|
-| `sfdx-project.json`, `force-app/`, `config/`, `scripts/apex`, `scripts/soql` | The SFDX project |
-| `playbook/` | Standards by area; `INDEX.md` is the map the skills search |
-| `.claude/skills/playbook-*` | Intake, design, review and scaffold skills |
-| `.claude/settings.json` | Plugin marketplace, enabled plugins, permissions |
-| `templates/` | Project document templates and a `CLAUDE.md` for downstream repos |
-| `projects/` | Your requirement docs, plus generated `_playbook/` output |
-| `scripts/repo/` | Repo helpers, including `install-into-project.sh` |
-| `docs/` | Contributing guide and ADRs |
+| `sfdx-project.json`, `package.json`, `force-app/`, `config/` | The SFDX project |
+| `knowledge/` | Everything we know ([`knowledge/README.md`](knowledge/README.md)). `standards/` (our rules; `INDEX.md` is the map, `POLICY.md` holds our targets), `clouds/` (per-cloud architecture, built on demand by `playbook-cloud-build`), `templates/` (`structured-project/` documents, cloud folders, skills, a downstream `CLAUDE.md`) |
+| `projects/` | Empty. Requirements go here in any format; generated output goes to `_playbook/` inside each project |
+| `tools/` | Our scripts: installer, updater, cloud index, skill checks ([`tools/README.md`](tools/README.md)) |
+| `docs/` | Setup guide, skills guide, ADRs ([`docs/README.md`](docs/README.md)) |
+| `.claude/` | `settings.json` (permissions, and the optional plugin marketplace) and the system skills (`playbook-*`) |
+| `.github/` | CI, code owners, PR template, CONTRIBUTING |
 
 ## Use the playbook in another project
 
 ```
-scripts/repo/install-into-project.sh /path/to/other-sfdx-repo
+tools/install-into-project.sh /path/to/other-sfdx-repo
 ```
 
-Copies `playbook/`, `templates/` and the `playbook-*` skills. It skips existing files unless `--force`.
+Copies `knowledge/standards/`, `knowledge/templates/`, the clouds conventions and the `playbook-*` skills. Cloud folders you have built are never touched. It skips existing files unless `--force`.
 
 Later, pull in newer standards with a dry run first:
 
 ```
-scripts/repo/update-in-project.sh /path/to/other-sfdx-repo           # shows what would change
-scripts/repo/update-in-project.sh /path/to/other-sfdx-repo --apply   # applies it
+tools/update-in-project.sh /path/to/other-sfdx-repo           # shows what would change
+tools/update-in-project.sh /path/to/other-sfdx-repo --apply   # applies it
 ```
 
-The playbook version is in `playbook/VERSION`; changes are listed in `playbook/CHANGELOG.md`.
+The playbook version is in `knowledge/standards/VERSION`; changes are listed in `knowledge/standards/CHANGELOG.md`.
+
+## Checks
+
+These run in CI on every pull request. They are deterministic: no AI, no network.
+
+```
+npm run clouds:check   # cloud folders and their generated index
+npm run skills:check   # every skill: name, description, scope, referenced files
+```
 
 ## Contributing
 
-See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
+See [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md).
